@@ -17,11 +17,13 @@ import { Button } from '../../components/common/Button';
 import { StatusBadge, PriorityBadge } from '../../components/common/Badge';
 import { StatusPieChart } from '../../components/charts/StatusPieChart';
 import { PriorityBarChart } from '../../components/charts/PriorityBarChart';
+import { useIstGreeting } from '../../utils/istGreeting';
 
 export const CustomerDashboard = () => {
   const { user } = useAuth();
   const { lastComplaintEvent } = useRealtime();
   const navigate = useNavigate();
+  const { greeting, istTime } = useIstGreeting();
 
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -70,11 +72,16 @@ export const CustomerDashboard = () => {
       {/* Welcome Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-gradient-to-r from-indigo-600 to-primary-700 rounded-3xl text-white shadow-xl shadow-indigo-500/10">
         <div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
-            Customer Self-Service Portal
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
+              Customer Self-Service Portal
+            </span>
+            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-indigo-100 backdrop-blur-sm">
+              {istTime} IST
+            </span>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
-            Good day, {user?.name || 'Customer'}!
+            {greeting}, {user?.name || 'Customer'}!
           </h1>
           <p className="text-xs sm:text-sm text-indigo-100 mt-1 max-w-xl">
             Track grievances, submit technical inquiries, and receive live progress alerts directly from our specialist teams.

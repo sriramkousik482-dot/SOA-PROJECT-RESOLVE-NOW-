@@ -16,10 +16,12 @@ import { Card, StatCard } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { StatusBadge, PriorityBadge } from '../../components/common/Badge';
 import { AssignModal } from '../../components/tickets/AssignModal';
+import { useIstGreeting } from '../../utils/istGreeting';
 
 export const ManagerDashboard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { greeting, istTime } = useIstGreeting();
 
   const [deptTickets, setDeptTickets] = useState([]);
   const [workloads, setWorkloads] = useState([]);
@@ -55,14 +57,19 @@ export const ManagerDashboard = () => {
     <div className="space-y-6 text-left">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-gradient-to-r from-blue-700 via-indigo-700 to-indigo-900 rounded-3xl text-white shadow-xl">
         <div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
-            Department Leadership Center
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
+              Department Leadership Center
+            </span>
+            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-blue-100 backdrop-blur-sm">
+              {istTime} IST
+            </span>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
-            {dept} Command
+            {greeting}, {user?.name || 'Department Manager'}!
           </h1>
           <p className="text-xs sm:text-sm text-blue-100 mt-1">
-            Manager: {user?.name || 'Department Manager'} | Workload distribution & escalation monitoring
+            {dept} Command | Workload distribution & escalation monitoring
           </p>
         </div>
         <div className="flex gap-2">

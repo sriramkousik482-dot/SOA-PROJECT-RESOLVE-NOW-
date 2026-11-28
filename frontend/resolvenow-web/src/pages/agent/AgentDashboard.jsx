@@ -7,11 +7,13 @@ import { complaintService } from '../../services/complaintService';
 import { Card, StatCard } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { StatusBadge, PriorityBadge } from '../../components/common/Badge';
+import { useIstGreeting } from '../../utils/istGreeting';
 
 export const AgentDashboard = () => {
   const { user } = useAuth();
   const { lastComplaintEvent } = useRealtime();
   const navigate = useNavigate();
+  const { greeting, istTime } = useIstGreeting();
 
   const [assignedTickets, setAssignedTickets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -47,11 +49,16 @@ export const AgentDashboard = () => {
     <div className="space-y-6 text-left">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-gradient-to-r from-teal-700 to-indigo-800 rounded-3xl text-white shadow-xl">
         <div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
-            Agent Operational Workspace
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm">
+              Agent Operational Workspace
+            </span>
+            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-teal-100 backdrop-blur-sm">
+              {istTime} IST
+            </span>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
-            Welcome, {user?.name || 'Agent'}!
+            {greeting}, {user?.name || 'Agent'}!
           </h1>
           <p className="text-xs sm:text-sm text-teal-100 mt-1">
             Department: {user?.department || 'General IT Support'} | Dedicated Queue Management

@@ -4,45 +4,34 @@ server:
 spring:
   application:
     name: API-GATEWAY
+
   cloud:
     gateway:
       discovery:
         locator:
           enabled: true
           lower-case-service-id: true
+
       routes:
         - id: auth-service
           uri: lb://AUTH-SERVICE
           predicates:
             - Path=/api/auth/**
+
         - id: complaint-service
           uri: lb://COMPLAINT-SERVICE
           predicates:
             - Path=/api/complaints/**
+
         - id: assignment-service
           uri: lb://ASSIGNMENT-SERVICE
           predicates:
             - Path=/api/assignments/**
+
         - id: notification-service
           uri: lb://NOTIFICATION-SERVICE
           predicates:
             - Path=/api/notifications/**
-      globalcors:
-        cors-configurations:
-          '[/**]':
-            allowedOriginPatterns:
-              - "*"
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - PATCH
-              - OPTIONS
-            allowedHeaders:
-              - "*"
-            allowCredentials: true
-            maxAge: 3600
 
 eureka:
   client:
@@ -50,8 +39,11 @@ eureka:
       defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
     register-with-eureka: true
     fetch-registry: true
+
   instance:
     prefer-ip-address: true
+    ip-address: 127.0.0.1
+    instance-id: ${spring.application.name}:${server.port}:${random.value}
 
 management:
   endpoints:
@@ -66,7 +58,5 @@ management:
 
 logging:
   level:
-    org.springframework.cloud.gateway: TRACE
+    org.springframework.cloud.gateway: DEBUG
     org.springframework.cloud.loadbalancer: DEBUG
-    org.springframework.web.reactive: DEBUG
-

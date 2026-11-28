@@ -13,15 +13,19 @@ import {
   ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { complaintService } from '../../services/complaintService';
 import { Card, StatCard } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { StatusBadge, PriorityBadge } from '../../components/common/Badge';
 import { StatusPieChart } from '../../components/charts/StatusPieChart';
 import { PriorityBarChart } from '../../components/charts/PriorityBarChart';
+import { useIstGreeting } from '../../utils/istGreeting';
 
 export const AdminDashboard = () => {
+  const { user } = useAuth();
   const navigate = useNavigate();
+  const { greeting, istTime } = useIstGreeting();
 
   const [summary, setSummary] = useState(null);
   const [recentTickets, setRecentTickets] = useState([]);
@@ -50,14 +54,19 @@ export const AdminDashboard = () => {
       {/* Executive Command Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl text-white shadow-2xl">
         <div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 backdrop-blur-sm">
-            Enterprise Command Center
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 backdrop-blur-sm">
+              Enterprise Command Center
+            </span>
+            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 backdrop-blur-sm">
+              {istTime} IST
+            </span>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2">
-            ResolveNow Executive Operations
+            {greeting}, {user?.name || 'Administrator'}!
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            Real-time cross-service telemetry, ticket lifecycle dispatch, and SLA enforcement
+            ResolveNow Executive Operations | Real-time cross-service telemetry, ticket dispatch, and SLA enforcement
           </p>
         </div>
 
