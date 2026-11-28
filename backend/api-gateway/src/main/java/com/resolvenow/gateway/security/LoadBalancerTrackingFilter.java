@@ -1,3 +1,4 @@
+
 package com.resolvenow.gateway.security;
 
 import org.slf4j.Logger;
@@ -18,18 +19,27 @@ public class LoadBalancerTrackingFilter implements GlobalFilter, Ordered {
     private static final Logger log = LoggerFactory.getLogger(LoadBalancerTrackingFilter.class);
 
     @Override
-    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        return chain.filter(exchange).then(Mono.fromRunnable(() -> {
-            URI routeUri = exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_REQUEST_URL_ATTR);
-            if (routeUri != null) {
-                String target = routeUri.toString();
-                String port = String.valueOf(routeUri.getPort());
-                exchange.getResponse().getHeaders().set("X-LoadBalanced-Target", target);
-                exchange.getResponse().getHeaders().set("X-LoadBalanced-Port", port);
-                log.info("[LoadBalancer] Dispatched request {} to instance -> {}:{}",
-                        exchange.getRequest().getPath(), routeUri.getHost(), port);
-            }
-        }));
+    public Mono<Void> filter(ServerWebExchange exchange,
+            GatewayFilterChain chain) {
+
+        return chain.filter(exchange)
+                .then(Mono.fromRunnable(() -> {
+
+                    URI routeUri = exchange.getAttribute(
+                            ServerWebExchangeUtils.GATEWAY_REQUEST_URL_ATTR);
+
+                    if (routeUri != null) {
+
+                        String target = routeUri.toString();
+                        String port = String.valueOf(routeUri.getPort());
+
+                        log.info(
+                                "[LoadBalancer] Request {} handled by {}:{}",
+                                exchange.getRequest().getPath(),
+                                routeUri.getHost(),
+                                port);
+                    }
+                }));
     }
 
     @Override
